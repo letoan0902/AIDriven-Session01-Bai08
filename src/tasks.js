@@ -6,4 +6,7 @@ const tasks = [
 function markDone(list, id) {
   return list.map(t => (t.id === id ? { ...t, done: true } : t));
 }
-module.exports = { tasks, markDone };
+function countDone(tasks) {
+  return tasks.filter(t => t.done === true).length;
+}
+module.exports = { tasks, markDone, countDone };
